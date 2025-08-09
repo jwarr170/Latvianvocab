@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Latvian Root Flashcards (Web)</title>
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#0f1115">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+  <h1>Latvian Root Flashcards</h1>
+  <nav>
+    <button class="tab-btn" data-tab="learn">Learn</button>
+    <button class="tab-btn" data-tab="browse">Browse</button>
+    <button class="tab-btn" data-tab="import">Import</button>
+    <button class="tab-btn" data-tab="export">Backup</button>
+    <button class="tab-btn" data-tab="about">About</button>
+    <span id="stats" class="stats"></span>
+  </nav>
+</header>
+
+<main>
+  <section id="learn" class="tab active">
+    <div class="card">
+      <div id="front">
+        <div class="badge">Due / New</div>
+        <h2 id="front-term"></h2>
+        <p id="front-pos"></p>
+        <p id="front-root"></p>
+        <button id="reveal">Show</button>
+      </div>
+      <div id="back" class="hidden">
+        <h2 id="back-ans"></h2>
+        <div class="grade-row">
+          <button class="grade" data-g="0">Again</button>
+          <button class="grade" data-g="3">Hard</button>
+          <button class="grade" data-g="4">Good</button>
+          <button class="grade" data-g="5">Easy</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="browse" class="tab">
+    <div class="toolbar">
+      <input id="q" placeholder="Search LV / EN / root">
+      <select id="pos">
+        <option value="">All POS</option>
+        <option>noun</option><option>verb</option><option>adj</option><option>adv</option><option>phrase</option>
+      </select>
+      <button id="run">Search</button>
+      <button id="reset-db" class="danger">Reset DB</button>
+    </div>
+    <table id="table">
+      <thead><tr><th>Front (LV)</th><th>Back (EN)</th><th>POS</th><th>Root</th><th>Due</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </section>
+
+  <section id="import" class="tab">
+    <h2>Import</h2>
+    <p>CSV columns supported: <code>root,root_gloss,lemma,pos,meaning,front,back,frequency</code>. Only <code>front</code> and <code>back</code> are required. For exhaustive root study, include <code>root</code> consistently.</p>
+    <div class="importers">
+      <div>
+        <h3>Import CSV</h3>
+        <input type="file" id="csv" accept=".csv">
+        <button id="import-csv">Import CSV</button>
+      </div>
+      <div>
+        <h3>Import NDJSON</h3>
+        <input type="file" id="ndjson" accept=".ndjson,.jsonl">
+        <button id="import-ndjson">Import NDJSON</button>
+      </div>
+      <div>
+        <h3>Load Sample</h3>
+        <button id="load-sample">Add sample rows</button>
+      </div>
+      <div>
+        <h3>Exhaustive Pack</h3>
+        <p>When ready, drop the prepared pack here:</p>
+        <input type="file" id="exhaustive-pack" accept=".csv,.ndjson,.jsonl">
+        <button id="load-exhaustive">Load Exhaustive Pack</button>
+      </div>
+    </div>
+    <progress id="progress" value="0" max="100" style="width:100%; display:none;"></progress>
+  </section>
+
+  <section id="export" class="tab">
+    <h2>Backup / Restore</h2>
+    <button id="backup">Download DB backup</button>
+    <input type="file" id="restore-file" accept=".json">
+    <button id="restore">Restore from backup</button>
+  </section>
+
+  <section id="about" class="tab">
+    <h2>About</h2>
+    <ul>
+      <li>Offline-first PWA; install via browser’s “Add to Home Screen”.</li>
+      <li>Storage: IndexedDB (cards with SM‑2 fields).</li>
+      <li>No tracking; your data lives on your device.</li>
+      <li>Tip: Back up after big imports.</li>
+    </ul>
+  </section>
+</main>
+
+<footer><small>Latvian Root Flashcards — PWA, offline, SM‑2.</small></footer>
+
+<script src="app.js"></script>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('sw.js').catch(e=>console.warn('SW reg failed', e));
+  });
+}
+</script>
+</body>
+</html>
